@@ -1,0 +1,8 @@
+setup.py
+custom_aoc_library/__init__.py
+custom_aoc_library/get_input.py
+custom_aoc_library.egg-info/PKG-INFO
+custom_aoc_library.egg-info/SOURCES.txt
+custom_aoc_library.egg-info/dependency_links.txt
+custom_aoc_library.egg-info/requires.txt
+custom_aoc_library.egg-info/top_level.txt

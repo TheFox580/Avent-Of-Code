@@ -1,0 +1,9 @@
+Metadata-Version: 2.4
+Name: custom_aoc_library
+Version: 2026.1.0
+Summary: A custom library for the Advent Of Code
+Author: TheFox580
+Requires-Dist: dotenv
+Dynamic: author
+Dynamic: requires-dist
+Dynamic: summary
