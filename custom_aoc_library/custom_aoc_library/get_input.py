@@ -1,22 +1,7 @@
-import requests, os
-from dotenv import load_dotenv
+import urllib3
 
-class InvalidTokenException(Exception):
-    def __init__(self):
-        super().__init__("Your AOC Token is invalid.")
-
-class InputNotAvailableException(Exception):
-    def __init__(self):
-        super().__init__("This input is not available.")
-
-def get_token() -> str:
-    load_dotenv()
-
-    token = os.getenv("TOKEN")
-    if type(token) == str:
-        return token
-    return ""
-
+from .exeptions import *
+from .auth import get_token
 
 def get_input(year: int, day: int) -> list[str]:
 
@@ -32,19 +17,15 @@ def get_input(year: int, day: int) -> list[str]:
         raise InputNotAvailableException()
 
 
-    req = requests.get(f"https://adventofcode.com/{year}/day/{day}/input", headers={
-        "Cookie": get_token()
+    req = urllib3.request("GET", f"https://adventofcode.com/{year}/day/{day}/input", headers={
+        "Cookie": f"session={get_token()}"
     })
 
-    if not req.ok:
-        if req.status_code == 400:
+    if req.status != 200:
+        if req.status == 400:
             raise InvalidTokenException()
-        elif req.status_code == 404:
+        elif req.status == 404:
             raise InputNotAvailableException()
-    input = req.text.split("\n")
+    input = req.data.decode().split("\n")
     input.pop()
     return input
-
-if __name__ == "__main__":
-    input = get_input(2025, 16)
-    print(input)
