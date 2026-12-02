@@ -17,15 +17,21 @@ def get_input(year: int, day: int) -> list[str]:
         raise InputNotAvailableException()
 
 
-    req = urllib3.request("GET", f"https://adventofcode.com/{year}/day/{day}/input", headers={
-        "Cookie": f"session={get_token()}"
-    })
 
-    if req.status != 200:
-        if req.status == 400:
+    pool_manager = urllib3.PoolManager()
+
+    res = pool_manager.request_encode_body(
+        method="POST",
+        url=f"https://adventofcode.com/{year}/day/{day}/input",
+        headers={"Cookie": f"session={get_token()}"},
+        encode_multipart=False
+    )
+
+    if res.status != 200:
+        if res.status == 400:
             raise InvalidTokenException()
-        elif req.status == 404:
+        else:
             raise InputNotAvailableException()
-    input = req.data.decode().split("\n")
+    input = res.data.decode().split("\n")
     input.pop()
     return input

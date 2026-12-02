@@ -17,8 +17,6 @@ def submit(year: int, day: int, part: int, answer: int) -> bool:
     if day < 1 or day > max:
         raise InputNotAvailableException()
 
-    token = get_token()
-
     pool_manager = urllib3.PoolManager()
 
     res = pool_manager.request_encode_body(

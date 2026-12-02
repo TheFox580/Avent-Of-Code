@@ -1,6 +1,11 @@
 from custom_aoc_library.get_input import get_input
+from custom_aoc_library.submit import submit
 
 input: list[str] = get_input(2026, 1)
+show_input: bool = False
+
+if show_input:
+    print(f"Input: {input}")
 
 id_count: dict[str, int] = {}
 
@@ -26,4 +31,13 @@ mult: int = 1
 for i in range(3):
     mult *= int(ids_sorted[i])
 
-print(mult)
+print(f"Answer: {mult}")
+
+success = submit(
+    year=2026,
+    day=1,
+    part=1,
+    answer=mult
+)
+
+print(success)
