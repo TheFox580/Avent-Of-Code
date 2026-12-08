@@ -61,6 +61,5 @@ for answer in answers:
     final_answer += int(answer)
 
 answers.sort(key=lambda val: int(val))
-print(answers)
 
 print(final_answer)

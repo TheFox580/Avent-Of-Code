@@ -32,12 +32,3 @@ for i in range(3):
     mult *= int(ids_sorted[i])
 
 print(f"Answer: {mult}")
-
-success = submit(
-    year=2026,
-    day=1,
-    part=1,
-    answer=mult
-)
-
-print(success)

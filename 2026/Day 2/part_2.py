@@ -34,12 +34,3 @@ for waypoint_to_visit in better_input:
         current_waypoint = cycle[cycle_index]
 
 print(distance_travelled)
-
-#success = submit(
-#    year=2026,
-#    day=2,
-#    part=1,
-#    answer=0
-#)
-#
-#print(success)
