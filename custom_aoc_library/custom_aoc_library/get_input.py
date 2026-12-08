@@ -1,9 +1,24 @@
-import urllib3
+import urllib3, os
 
 from .exeptions import *
 from .auth import get_token
 
 def get_input(year: int, day: int) -> list[str]:
+
+    file_path: str = os.curdir[:-1] + "input.txt"
+
+    if os.path.exists(file_path):
+        input = ""
+
+        with open(file_path, "r") as file:
+            input = file.readlines()
+            file.close()
+
+        for i in range(len(input)):
+            input[i] = input[i].removesuffix("\n")
+
+        return input
+
 
     if year < 2015 or year > 2026:
         raise InputNotAvailableException()
@@ -16,9 +31,7 @@ def get_input(year: int, day: int) -> list[str]:
     if day < 1 or day > max:
         raise InputNotAvailableException()
 
-
-
-    pool_manager = urllib3.PoolManager()
+    pool_manager: urllib3.PoolManager = urllib3.PoolManager()
 
     res = pool_manager.request_encode_body(
         method="POST",
@@ -32,6 +45,12 @@ def get_input(year: int, day: int) -> list[str]:
             raise InvalidTokenException()
         else:
             raise InputNotAvailableException()
-    input = res.data.decode().split("\n")
+    input = res.data.decode()
+
+    with open(file_path, "w") as file:
+        file.writelines(input)
+
+    input = input.split("\n")
     input.pop()
+
     return input
