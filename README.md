@@ -10,4 +10,4 @@ These contain the input for each day, therefore, executing the code WILL show yo
 
 ## This is the repository for every Advent of Code I've tried (Started in 2023)
 
-I also / sometimes [streaming it](https://www.twitch.tv/thefox580), so come say hi. I'm trying to play every day.
+I also / sometimes [stream it](https://www.twitch.tv/thefox580), so come say hi. I'm trying to play every day.
