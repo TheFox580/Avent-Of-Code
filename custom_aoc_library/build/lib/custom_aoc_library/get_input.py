@@ -1,6 +1,6 @@
 import urllib3, os
 
-from .exeptions import *
+from .exceptions import InputNotAvailableException, InvalidTokenException
 from .auth import get_token
 
 def get_input(year: int, day: int) -> list[str]:
@@ -34,7 +34,7 @@ def get_input(year: int, day: int) -> list[str]:
     pool_manager: urllib3.PoolManager = urllib3.PoolManager()
 
     res = pool_manager.request_encode_body(
-        method="POST",
+        method="GET",
         url=f"https://adventofcode.com/{year}/day/{day}/input",
         headers={"Cookie": f"session={get_token()}"},
         encode_multipart=False

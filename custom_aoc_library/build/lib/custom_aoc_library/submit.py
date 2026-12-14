@@ -1,7 +1,7 @@
 import urllib3
 from urllib3.exceptions import HTTPError
 
-from .exeptions import *
+from .exceptions import *
 from .auth import get_token
 
 def submit(year: int, day: int, part: int, answer: int) -> bool:

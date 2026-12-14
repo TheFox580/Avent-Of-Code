@@ -1,6 +1,6 @@
 import urllib3, os
 
-from .exeptions import *
+from .exceptions import InputNotAvailableException, InvalidTokenException
 from .auth import get_token
 
 def get_input(year: int, day: int) -> list[str]:
