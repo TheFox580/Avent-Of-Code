@@ -1,5 +1,5 @@
 from custom_aoc_library.get_input import get_input
-from custom_aoc_library.submit import submit
+from custom_aoc_library.show_input import show_input
 
 def calculate_time(board: list[str]) -> int:
     cost: int = 0
@@ -52,10 +52,10 @@ def can_place_vertical(above: str, below: str, left: str, right: str) -> bool:
     return False
 
 input: list[str] = get_input(2026, 9)
-show_input: bool = False
+show_input_con: bool = False
 
-if show_input:
-    print(f"Input: {input}")
+if show_input_con:
+    show_input()
 
 new_board: list[str] = []
 

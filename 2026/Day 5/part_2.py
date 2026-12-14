@@ -1,5 +1,5 @@
 from custom_aoc_library.get_input import get_input
-from custom_aoc_library.submit import submit
+from custom_aoc_library.show_input import show_input
 
 from math import floor
 
@@ -33,10 +33,10 @@ def button_press(current_string: str, button_pressed: str):
 
 
 input: list[str] = get_input(2026, 5)
-show_input: bool = False
+show_input_con: bool = False
 
-if show_input:
-    print(f"Input: {input}")
+if show_input_con:
+    show_input()
 
 buttons = input[0]
 

@@ -1,5 +1,5 @@
 from custom_aoc_library.get_input import get_input
-from custom_aoc_library.submit import submit
+from custom_aoc_library.show_input import show_input
 
 def createPattern(list_inst: list[str], size: int) -> list[str]:
     patterns: list[str] = []
@@ -16,10 +16,10 @@ def createPattern(list_inst: list[str], size: int) -> list[str]:
     return patterns
 
 input: list[str] = get_input(2026, 4)
-show_input: bool = False
+show_input_con: bool = False
 
-if show_input:
-    print(f"Input: {input}")
+if show_input_con:
+    show_input()
 
 instruction: list[str] = ['r', 'o', 'y', 'g', 'b', 'v']
 unknown: str = '?'

@@ -1,13 +1,13 @@
 from custom_aoc_library.get_input import get_input
-from custom_aoc_library.submit import submit
+from custom_aoc_library.show_input import show_input
 
 import time
 
 input: list[str] = get_input(2026, 3)
-show_input: bool = False
+show_input_con: bool = False
 
-if show_input:
-    print(f"Input: {input}")
+if show_input_con:
+    show_input()
 
 tree: str = '#'
 

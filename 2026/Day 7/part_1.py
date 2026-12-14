@@ -1,5 +1,5 @@
 from custom_aoc_library.get_input import get_input
-from custom_aoc_library.submit import submit
+from custom_aoc_library.show_input import show_input
 
 def parse_info(line_of_info: str) -> None:
     info_split: list[str] = line_of_info.split(" ")
@@ -51,10 +51,10 @@ def get_loc(marker: str) -> str:
     return ""
 
 input: list[str] = get_input(2026, 7)
-show_input: bool = False
+show_input_con: bool = False
 
-if show_input:
-    print(f"Input: {input}")
+if show_input_con:
+    show_input()
 
 infos: dict[str, str] = {}
 

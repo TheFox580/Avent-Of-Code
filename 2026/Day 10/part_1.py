@@ -1,5 +1,5 @@
 from custom_aoc_library.get_input import get_input
-from custom_aoc_library.submit import submit
+from custom_aoc_library.show_input import show_input
 
 UP: str = 'U'
 DOWN: str = 'D'
@@ -172,7 +172,7 @@ def show_map(maze_set:list[list[int]]) -> None:
         print()
 
 input: list[str] = get_input(2026, 10)
-show_input: bool = True
+show_input_con: bool = True
 
 #input = [
 #    "###################",
@@ -202,8 +202,9 @@ show_input: bool = True
 #    "#########################"
 #]
 
-#if show_input:
-#    print(f"Input: {input}")
+#if show_input_con:
+#    for line in input:
+#        print(line)
 
 mazes: list[list[str]] = []
 started: bool = False

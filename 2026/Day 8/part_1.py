@@ -1,11 +1,11 @@
 from custom_aoc_library.get_input import get_input
-from custom_aoc_library.submit import submit
+from custom_aoc_library.show_input import show_input
 
 input: list[str] = get_input(2026, 8)
-show_input: bool = True
+show_input_con: bool = True
 
-if show_input:
-    print(f"Input: {input}")
+if show_input_con:
+    show_input()
 
 seed: str = input[0].split(" ")[1]
 pass_start: int = int(input[1].split(" ")[2])
